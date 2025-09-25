@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const ML_API_URL = 'http://localhost:5000';
+const ML_API_URL = process.env.REACT_APP_ML_SERVER_URL || 'http://localhost:5000';
 
 export interface FraudDetectionResponse {
   probability: number;
@@ -57,4 +57,4 @@ export const mlApi = {
       }
     }
   }
-}; 
+};  
