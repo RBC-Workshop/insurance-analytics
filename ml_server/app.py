@@ -69,9 +69,9 @@ valid_categories = {
 
 # Load trained model, scaler, and feature names
 try:
-    model = joblib.load('ml_server/fraud_detection_model.pkl')
-    scaler = joblib.load('ml_server/scaler.pkl')
-    feature_names = joblib.load('ml_server/feature_names.pkl')
+    model = joblib.load('fraud_detection_model.pkl')
+    scaler = joblib.load('scaler.pkl')
+    feature_names = joblib.load('feature_names.pkl')
     logger.info("Model components loaded successfully")
 except Exception as e:
     logger.error(f"Error loading model components: {str(e)}")
@@ -245,5 +245,9 @@ def predict():
         logger.error(f"Unexpected error in predict endpoint: {str(e)}")
         return jsonify({'error': str(e)}), 500
 
+@app.route('/health', methods=['GET'])
+def health_check():
+    return jsonify({'status': 'healthy'}), 200
+
 if __name__ == '__main__':
-    app.run(port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
