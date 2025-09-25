@@ -79,7 +79,7 @@ npm install
 3. Install ML server dependencies:
 ```bash
 cd ml_server
-pip install -r requirements.txt
+pip install flask flask-cors joblib numpy pandas scikit-learn
 ```
 
 ## Running the Application
@@ -89,6 +89,8 @@ Start both frontend and ML server:
 ```bash
 npm run start-all
 ```
+
+This uses the `start-servers.js` script to run both the React frontend and Python ML server concurrently with colored output.
 
 Or run them separately:
 
@@ -112,7 +114,7 @@ The application will be available at `http://localhost:3000`
 - `npm start` - Run frontend in development mode
 - `npm test` - Launch test runner
 - `npm run build` - Build for production
-- `npm run start-dev` - Start both frontend and ML server
+- `npm run start-all` - Start both frontend and ML server
 - `npm run eject` - Eject from Create React App
 
 ### Project Structure
@@ -121,11 +123,33 @@ The application will be available at `http://localhost:3000`
 insurance-analytics/
 ├── src/
 │   ├── components/      # Reusable UI components
+│   │   ├── ClaimForm.tsx
+│   │   ├── ClaimsList.tsx
+│   │   ├── Dashboard.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── ClaimStatusBadge.tsx
+│   │   ├── FormField.tsx
+│   │   ├── FraudAnalysis.tsx
+│   │   ├── Notifications.tsx
+│   │   └── Reportgenerator.tsx
 │   ├── pages/          # Page components
+│   │   ├── AdminPage.tsx
+│   │   ├── ClaimDetails.tsx
+│   │   ├── Home.tsx
+│   │   └── Login.tsx
 │   ├── services/       # API and business logic
+│   │   ├── api.ts
+│   │   ├── mlApi.ts
+│   │   └── mockApi.ts
 │   ├── contexts/       # React contexts
-│   └── types/          # TypeScript definitions
+│   │   └── AuthContext.tsx
+│   ├── types/          # TypeScript definitions
+│   │   └── index.ts
+│   └── start-servers.js # Server startup script
 ├── ml_server/          # Python ML server
+│   ├── app.py          # Flask server
+│   ├── train_model.py  # Model training script
+│   └── *.pkl           # Trained model files
 └── public/            # Static assets
 ```
 
